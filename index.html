@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa Hàng Cafe & Trà</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body {
+    font-family: 'Inter', sans-serif;
+    background-color: #FBC02D; /* Dòng này đã được đổi màu */
+    color: #333;
+}
+        .page {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+        }
+        .hidden-page {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            opacity: 0;
+            transform: translateX(100%);
+            pointer-events: none;
+        }
+        .active-page {
+            opacity: 1;
+            transform: translateX(0);
+            pointer-events: all;
+        }
+        .product-card {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .quantity-btn {
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            width: 2rem;
+            height: 2rem;
+            line-height: 2rem;
+            text-align: center;
+        }
+        #itemized-list li {
+            font-size: 0.875rem;
+            color: #6b7280;
+        }
+        .product-item {
+            display: flex;
+            align-items: center;
+            background-color: white;
+            border-radius: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <header class="bg-white sticky top-0 z-50 shadow-md">
+        <nav class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-gray-800">Min Tea</a>
+            <div class="flex space-x-4">
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium" data-target="menu">Menu</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium" data-target="new">Món Mới</a>
+                <a href="#" class="text-gray-600 hover:text-gray-900 transition-colors duration-200 font-medium" data-target="promo">Khuyến Mãi</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="menu-page" class="page active-page flex-grow p-4 md:p-8">
+        <div class="container mx-auto">
+            <section id="coffee" class="py-8">
+                <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Cà phê</h2>
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="product-item">
+                        <img src="https://bitly.li/2ZjO" alt="Cà phê Sữa" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Cà phê Sữa</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-1" value="M" data-price="25000" data-name="Cà phê Sữa - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 25.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="1" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="1" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="1" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-1" value="L" data-price="30000" data-name="Cà phê Sữa - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 30.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="1" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="1" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="1" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://bitly.li/eOdY" alt="Cà phê Đen" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Cà phê Đen</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-2" value="M" data-price="20000" data-name="Cà phê Đen - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 20.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="2" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="2" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="2" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-2" value="L" data-price="25000" data-name="Cà phê Đen - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 25.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="2" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="2" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="2" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://bitly.li/j43g" alt="Bạc Xỉu" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Bạc Xỉu</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-3" value="M" data-price="28000" data-name="Bạc Xỉu - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 28.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="3" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="3" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="3" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-3" value="L" data-price="33000" data-name="Bạc Xỉu - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 33.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="3" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="3" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="3" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://bitly.li/xrZQ" alt="Latte" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Cà phê kem muối</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-4" value="M" data-price="35000" data-name="Latte - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="4" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="4" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="4" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-4" value="L" data-price="40000" data-name="Latte - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 40.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="4" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="4" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="4" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Cappuccino" alt="Cappuccino" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Cappuccino</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-5" value="M" data-price="35000" data-name="Cappuccino - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="5" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="5" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="5" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-5" value="L" data-price="40000" data-name="Cappuccino - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 40.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="5" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="5" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="5" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Americano" alt="Americano" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Americano</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-6" value="M" data-price="30000" data-name="Americano - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 30.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="6" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="6" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="6" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-6" value="L" data-price="35000" data-name="Americano - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="6" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="6" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="6" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="milk-tea" class="py-8">
+                <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Trà sữa</h2>
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Sữa+Truyền+Thống" alt="Trà Sữa Truyền Thống" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Sữa Truyền Thống</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-7" value="M" data-price="30000" data-name="Trà Sữa Truyền Thống - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 30.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="7" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="7" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="7" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-7" value="L" data-price="35000" data-name="Trà Sữa Truyền Thống - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="7" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="7" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="7" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Sữa+Oolong" alt="Trà Sữa Oolong" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Sữa Oolong</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-8" value="M" data-price="30000" data-name="Trà Sữa Oolong - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 30.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="8" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="8" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="8" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-8" value="L" data-price="35000" data-name="Trà Sữa Oolong - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="8" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="8" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="8" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Sữa+Khoai+Môn" alt="Trà Sữa Khoai Môn" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Sữa Khoai Môn</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-9" value="M" data-price="32000" data-name="Trà Sữa Khoai Môn - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 32.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="9" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="9" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="9" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-9" value="L" data-price="37000" data-name="Trà Sữa Khoai Môn - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 37.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="9" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="9" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="9" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Sữa+Matcha" alt="Trà Sữa Matcha" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Sữa Matcha</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-10" value="M" data-price="35000" data-name="Trà Sữa Matcha - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="10" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="10" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="10" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-10" value="L" data-price="40000" data-name="Trà Sữa Matcha - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 40.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="10" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="10" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="10" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Sữa+Socola" alt="Trà Sữa Socola" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Sữa Socola</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-11" value="M" data-price="35000" data-name="Trà Sữa Socola - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="11" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="11" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="11" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-11" value="L" data-price="40000" data-name="Trà Sữa Socola - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 40.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="11" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="11" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="11" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Sữa+Dâu" alt="Trà Sữa Dâu" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Sữa Dâu</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-12" value="M" data-price="35000" data-name="Trà Sữa Dâu - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="12" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="12" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="12" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-12" value="L" data-price="40000" data-name="Trà Sữa Dâu - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 40.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="12" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="12" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="12" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tea-and-fruit-tea" class="py-8">
+                <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Trà & Trà trái cây</h2>
+                <div class="grid grid-cols-1 gap-6">
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Đào+Cam+Sả" alt="Trà Đào Cam Sả" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Đào Cam Sả</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-13" value="M" data-price="35000" data-name="Trà Đào Cam Sả - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="13" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="13" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="13" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-13" value="L" data-price="40000" data-name="Trà Đào Cam Sả - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 40.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="13" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="13" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="13" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Vải+Đác" alt="Trà Vải Đác" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Vải Đác</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-14" value="M" data-price="35000" data-name="Trà Vải Đác - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="14" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="14" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="14" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-14" value="L" data-price="40000" data-name="Trà Vải Đác - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 40.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="14" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="14" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="14" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Xanh" alt="Trà Xanh" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Xanh</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-15" value="M" data-price="25000" data-name="Trà Xanh - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 25.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="15" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="15" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="15" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-15" value="L" data-price="30000" data-name="Trà Xanh - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 30.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="15" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="15" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="15" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Sen" alt="Trà Sen" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Sen</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-16" value="M" data-price="28000" data-name="Trà Sen - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 28.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="16" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="16" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="16" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-16" value="L" data-price="33000" data-name="Trà Sen - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 33.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="16" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="16" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="16" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Chanh" alt="Trà Chanh" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Chanh</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-17" value="M" data-price="20000" data-name="Trà Chanh - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 20.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="17" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="17" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="17" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-17" value="L" data-price="25000" data-name="Trà Chanh - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 25.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="17" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="17" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="17" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="product-item">
+                        <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Dâu" alt="Trà Dâu" class="w-1/3 object-cover h-40 rounded-l-xl">
+                        <div class="p-3 flex flex-col flex-grow">
+                            <h3 class="text-lg font-semibold text-gray-800">Trà Dâu</h3>
+                            <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-18" value="M" data-price="35000" data-name="Trà Dâu - Size M" checked>
+                                        <span class="ml-2 text-sm text-gray-700">Size M: 35.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="18" data-size="M">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="18" data-size="M">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="18" data-size="M">+</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between">
+                                    <label class="inline-flex items-center">
+                                        <input type="radio" class="form-radio text-indigo-600" name="size-18" value="L" data-price="40000" data-name="Trà Dâu - Size L">
+                                        <span class="ml-2 text-sm text-gray-700">Size L: 40.000đ</span>
+                                    </label>
+                                    <div class="flex items-center space-x-2">
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="18" data-size="L">-</button>
+                                        <span class="quantity text-xl font-bold" data-product-id="18" data-size="L">0</span>
+                                        <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="18" data-size="L">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <main id="new-page" class="page hidden-page flex-grow p-4 md:p-8">
+        <div class="container mx-auto">
+            <h2 class="text-3xl font-bold text-center mb-8 text-gray-800">Món Mới</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="product-item">
+                    <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Trà+Xoài+Chanh+Dây" alt="Trà Xoài Chanh Dây" class="w-1/3 object-cover h-40 rounded-l-xl">
+                    <div class="p-3 flex flex-col flex-grow">
+                        <h3 class="text-lg font-semibold text-gray-800">Trà Xoài Chanh Dây</h3>
+                        <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                            <div class="flex items-center justify-between">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" class="form-radio text-indigo-600" name="size-19" value="M" data-price="40000" data-name="Trà Xoài Chanh Dây - Size M" checked>
+                                    <span class="ml-2 text-sm text-gray-700">Size M: 40.000đ</span>
+                                </label>
+                                <div class="flex items-center space-x-2">
+                                    <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="19" data-size="M">-</button>
+                                    <span class="quantity text-xl font-bold" data-product-id="19" data-size="M">0</span>
+                                    <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="19" data-size="M">+</button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" class="form-radio text-indigo-600" name="size-19" value="L" data-price="45000" data-name="Trà Xoài Chanh Dây - Size L">
+                                    <span class="ml-2 text-sm text-gray-700">Size L: 45.000đ</span>
+                                </label>
+                                <div class="flex items-center space-x-2">
+                                    <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="19" data-size="L">-</button>
+                                    <span class="quantity text-xl font-bold" data-product-id="19" data-size="L">0</span>
+                                    <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="19" data-size="L">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="product-item">
+                    <img src="https://placehold.co/400x300/e5e5e5/6b7280?text=Sữa+Chua+Dâu+Tây" alt="Sữa Chua Dâu Tây" class="w-1/3 object-cover h-40 rounded-l-xl">
+                    <div class="p-3 flex flex-col flex-grow">
+                        <h3 class="text-lg font-semibold text-gray-800">Sữa Chua Dâu Tây</h3>
+                        <div class="mt-2 flex flex-col space-y-2 flex-grow">
+                            <div class="flex items-center justify-between">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" class="form-radio text-indigo-600" name="size-20" value="M" data-price="42000" data-name="Sữa Chua Dâu Tây - Size M" checked>
+                                    <span class="ml-2 text-sm text-gray-700">Size M: 42.000đ</span>
+                                </label>
+                                <div class="flex items-center space-x-2">
+                                    <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="20" data-size="M">-</button>
+                                    <span class="quantity text-xl font-bold" data-product-id="20" data-size="M">0</span>
+                                    <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="20" data-size="M">+</button>
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <label class="inline-flex items-center">
+                                    <input type="radio" class="form-radio text-indigo-600" name="size-20" value="L" data-price="47000" data-name="Sữa Chua Dâu Tây - Size L">
+                                    <span class="ml-2 text-sm text-gray-700">Size L: 47.000đ</span>
+                                </label>
+                                <div class="flex items-center space-x-2">
+                                    <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="decrease" data-product-id="20" data-size="L">-</button>
+                                    <span class="quantity text-xl font-bold" data-product-id="20" data-size="L">0</span>
+                                    <button class="quantity-btn rounded-full cursor-pointer hover:bg-gray-300" data-action="increase" data-product-id="20" data-size="L">+</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <main id="promo-page" class="page hidden-page flex-grow p-4 md:p-8">
+        <div class="container mx-auto bg-white rounded-xl p-6 shadow-xl w-full max-w-lg text-center">
+            <h2 class="text-3xl font-bold mb-4 text-gray-800">Khuyến Mãi Hấp Dẫn</h2>
+            <p class="text-gray-600 text-lg mb-6">Chào mừng bạn đến với trang khuyến mãi!</p>
+            <div class="space-y-4">
+                <div class="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+                    <p class="font-semibold text-yellow-700">GIẢM GIÁ 15%</p>
+                    <p class="text-sm text-yellow-600">Áp dụng cho đơn hàng trên 100.000đ</p>
+                </div>
+                <div class="bg-pink-50 p-4 rounded-lg border border-pink-200">
+                    <p class="font-semibold text-pink-700">TẶNG KÈM BÁNH COOKIE</p>
+                    <p class="text-sm text-pink-600">Khi mua 2 ly trà bất kỳ</p>
+                </div>
+                <div class="bg-teal-50 p-4 rounded-lg border border-teal-200">
+                    <p class="font-semibold text-teal-700">MIỄN PHÍ VẬN CHUYỂN</p>
+                    <p class="text-sm text-teal-600">Với mọi đơn hàng nội thành</p>
+                </div>
+            </div>
+            <button class="mt-8 bg-indigo-600 text-white font-bold py-2 px-6 rounded-full hover:bg-indigo-700 transition-colors duration-300" data-target="menu">
+                Quay lại Menu
+            </button>
+        </div>
+    </main>
+
+    <div class="bg-white p-6 shadow-2xl sticky bottom-0 z-40 rounded-t-3xl border-t border-gray-200">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <div class="flex-1 text-center md:text-left">
+                <p class="text-sm font-medium text-gray-500">Tổng order:</p>
+                <p id="total-items" class="text-lg font-bold text-gray-800">0 món</p>
+                <ul id="itemized-list" class="mt-2 text-left space-y-1"></ul>
+            </div>
+            <div class="flex-1 text-center md:text-right">
+                <p class="text-sm font-medium text-gray-500">Tổng tiền:</p>
+                <p id="total-price" class="text-lg font-bold text-green-600">0đ</p>
+            </div>
+            <div class="w-full md:w-auto mt-4 md:mt-0">
+                <button id="order-btn" class="w-full bg-indigo-600 text-white font-bold py-3 px-6 rounded-full hover:bg-indigo-700 transition-colors duration-300 shadow-lg">
+                    Đặt Hàng
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="confirm-page" class="page hidden-page flex flex-col flex-grow p-4 md:p-8">
+        <div class="container mx-auto bg-white rounded-xl p-6 shadow-xl w-full max-w-lg">
+            <h2 class="text-2xl font-bold text-center mb-6 text-gray-800">Xác Nhận Đơn Hàng</h2>
+            <div id="order-summary" class="bg-gray-50 p-4 rounded-lg mb-6 border border-gray-200">
+                <h3 class="text-lg font-semibold mb-2 text-gray-700">Đơn hàng của bạn:</h3>
+                <ul id="summary-list" class="space-y-2"></ul>
+                <div class="border-t pt-2 mt-2 font-bold text-lg text-gray-800">
+                    Tổng cộng: <span id="final-price">0đ</span>
+                </div>
+            </div>
+            <form id="order-form" class="space-y-4">
+                <div>
+                    <label for="customer-name" class="block text-sm font-medium text-gray-700">Họ và Tên</label>
+                    <input type="text" id="customer-name" name="name" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2">
+                </div>
+                <div>
+                    <label for="phone-number" class="block text-sm font-medium text-gray-700">Số Điện Thoại</label>
+                    <input type="tel" id="phone-number" name="phone" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2">
+                </div>
+                <div>
+                    <label for="delivery-address" class="block text-sm font-medium text-gray-700">Địa Chỉ Nhận Hàng</label>
+                    <textarea id="delivery-address" name="address" rows="3" required class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring focus:ring-indigo-200 focus:ring-opacity-50 p-2"></textarea>
+                </div>
+                <div class="flex justify-between items-center">
+                    <button type="button" id="back-to-menu-btn" class="text-gray-600 hover:text-gray-900 font-medium" data-target="menu">Quay lại Menu</button>
+                    <button type="submit" class="bg-green-600 text-white font-bold py-2 px-6 rounded-full hover:bg-green-700 transition-colors duration-300">
+                        Gửi Đơn Hàng
+                    </button>
+                </div>
+            </form>
+            <div id="loading-spinner" class="hidden text-center mt-4">
+                <svg class="animate-spin h-8 w-8 text-indigo-600 mx-auto" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p class="text-gray-500 mt-2">Đang gửi đơn hàng...</p>
+            </div>
+            <div id="success-message" class="hidden text-center mt-4 p-4 bg-green-100 rounded-lg text-green-700 font-medium">
+                <p>Đơn hàng của bạn đã được gửi thành công!</p>
+                <button id="return-to-menu-btn" class="mt-4 bg-indigo-600 text-white font-bold py-2 px-6 rounded-full hover:bg-indigo-700 transition-colors duration-300" data-target="menu">
+                    Quay về Menu Chính
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Placeholder for the Google Apps Script Web App URL
+        // Replace this URL with your own after deploying the Google Apps Script
+        const GOOGLE_SHEET_URL = "https://script.google.com/macros/s/AKfycbz47jujvMVTJmWyn0iKuM-Wt_txcYLbhMgOuJb5uAcTRI_dtdNyS8PCqm2n_P6gLebDHw/exec";
+        
+        // Cart structure: cart[productId_size] = { quantity, name, price, totalPrice }
+        const cart = {};
+
+        const menuPage = document.getElementById('menu-page');
+        const newPage = document.getElementById('new-page');
+        const confirmPage = document.getElementById('confirm-page');
+        const promoPage = document.getElementById('promo-page');
+        const orderBtn = document.getElementById('order-btn');
+        const orderForm = document.getElementById('order-form');
+        const loadingSpinner = document.getElementById('loading-spinner');
+        const successMessage = document.getElementById('success-message');
+        const itemizedList = document.getElementById('itemized-list');
+
+        function formatPrice(price) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(price);
+        }
+
+        function updateCart() {
+            let totalItems = 0;
+            let totalPrice = 0;
+            itemizedList.innerHTML = '';
+            for (const key in cart) {
+                if (cart[key].quantity > 0) {
+                    totalItems += cart[key].quantity;
+                    totalPrice += cart[key].totalPrice;
+                    const li = document.createElement('li');
+                    li.textContent = `${cart[key].name} - ${cart[key].quantity} ly - ${formatPrice(cart[key].totalPrice)}`;
+                    itemizedList.appendChild(li);
+                }
+            }
+            document.getElementById('total-items').textContent = `${totalItems} món`;
+            document.getElementById('total-price').textContent = formatPrice(totalPrice);
+        }
+
+        function handleQuantityChange(productId, size, change) {
+            const productKey = `${productId}_${size}`;
+            const quantitySpan = document.querySelector(`span[data-product-id="${productId}"][data-size="${size}"]`);
+            
+            // Find the name and price for the specific size
+            const sizeInput = document.querySelector(`input[name="size-${productId}"][value="${size}"]`);
+            
+            if (!sizeInput) return;
+            
+            const name = sizeInput.dataset.name;
+            const price = parseInt(sizeInput.dataset.price);
+
+            if (!cart[productKey]) {
+                cart[productKey] = { quantity: 0, totalPrice: 0, name: name, price: price };
+            }
+
+            let currentQuantity = cart[productKey].quantity;
+            let newQuantity = currentQuantity + change;
+
+            if (newQuantity < 0) newQuantity = 0;
+
+            cart[productKey].quantity = newQuantity;
+            cart[productKey].totalPrice = newQuantity * price;
+            
+            if (quantitySpan) {
+                quantitySpan.textContent = newQuantity;
+            }
+
+            updateCart();
+        }
+
+        document.body.addEventListener('click', (e) => {
+            const target = e.target;
+            if (target.dataset.action === 'increase' || target.dataset.action === 'decrease') {
+                const productId = target.dataset.productId;
+                const size = target.dataset.size;
+                const change = target.dataset.action === 'increase' ? 1 : -1;
+                handleQuantityChange(productId, size, change);
+            }
+            if (target.dataset.target) {
+                const targetPageId = target.dataset.target;
+                showPage(targetPageId);
+            }
+        });
+        
+        function showPage(page) {
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active-page');
+                p.classList.add('hidden-page');
+            });
+            document.getElementById(page + '-page').classList.remove('hidden-page');
+            document.getElementById(page + '-page').classList.add('active-page');
+        }
+
+        orderBtn.addEventListener('click', () => {
+            let totalItems = 0;
+            for (const key in cart) {
+                totalItems += cart[key].quantity;
+            }
+
+            if (totalItems === 0) {
+                console.log('Vui lòng chọn sản phẩm trước khi đặt hàng!');
+                return;
+            }
+
+            const summaryList = document.getElementById('summary-list');
+            summaryList.innerHTML = '';
+            let finalPrice = 0;
+            
+            for (const key in cart) {
+                if (cart[key].quantity > 0) {
+                    const li = document.createElement('li');
+                    li.textContent = `${cart[key].name} - Số lượng: ${cart[key].quantity} - ${formatPrice(cart[key].totalPrice)}`;
+                    summaryList.appendChild(li);
+                    finalPrice += cart[key].totalPrice;
+                }
+            }
+            document.getElementById('final-price').textContent = formatPrice(finalPrice);
+            showPage('confirm');
+        });
+
+        orderForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (GOOGLE_SHEET_URL === "YOUR_GOOGLE_APPS_SCRIPT_URL_HERE") {
+                console.log("Bạn cần thay thế URL của Google Apps Script trong mã JavaScript để gửi đơn hàng.");
+                return;
+            }
+
+            const name = document.getElementById('customer-name').value;
+            const phone = document.getElementById('phone-number').value;
+            const address = document.getElementById('delivery-address').value;
+
+            const orderDetails = Object.values(cart).filter(item => item.quantity > 0).map(item => ({
+                name: item.name,
+                quantity: item.quantity,
+                price: item.price,
+                totalPrice: item.totalPrice
+            }));
+            
+            const totalOrderPrice = orderDetails.reduce((sum, item) => sum + item.totalPrice, 0);
+
+            const payload = {
+                name: name,
+                phone: phone,
+                address: address,
+                order: JSON.stringify(orderDetails),
+                totalPrice: totalOrderPrice
+            };
+
+            loadingSpinner.classList.remove('hidden');
+
+            try {
+                const response = await fetch(GOOGLE_SHEET_URL, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                loadingSpinner.classList.add('hidden');
+                orderForm.classList.add('hidden');
+                successMessage.classList.remove('hidden');
+
+            } catch (error) {
+                loadingSpinner.classList.add('hidden');
+                console.log("Đã xảy ra lỗi khi gửi đơn hàng: " + error.message);
+            }
+        });
+    </script>
+</body>
+</html>
